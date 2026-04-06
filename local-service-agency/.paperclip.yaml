@@ -1,0 +1,42 @@
+schema: paperclip/v1
+agents:
+  ceo:
+    adapter:
+      type: hermes_local
+      config:
+        model: anthropic/claude-sonnet-4-5
+        timeoutSec: 300
+        graceSec: 15
+        toolsets: terminal,file,web
+        persistSession: true
+    budgetMonthlyCents: 5000
+  lead-qualifier:
+    adapter:
+      type: hermes_local
+      config:
+        model: anthropic/claude-haiku-3.5
+        timeoutSec: 300
+        graceSec: 15
+        toolsets: terminal,file,web
+        persistSession: true
+    budgetMonthlyCents: 3000
+  scheduler:
+    adapter:
+      type: hermes_local
+      config:
+        model: anthropic/claude-haiku-3.5
+        timeoutSec: 300
+        graceSec: 15
+        toolsets: terminal,file,web
+        persistSession: true
+    budgetMonthlyCents: 2000
+  review-manager:
+    adapter:
+      type: hermes_local
+      config:
+        model: anthropic/claude-haiku-3.5
+        timeoutSec: 180
+        graceSec: 15
+        toolsets: terminal,file,web
+        persistSession: true
+    budgetMonthlyCents: 2000
